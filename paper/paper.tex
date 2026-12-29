@@ -1,0 +1,139 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage[font=small,labelfont=bf]{caption}
+\graphicspath{{./}{../docs/}}
+\title{\textbf{Repair, expand, store or schedule?}\\[2pt]\large Splitting one budget at a shared textile wastewater plant on the upper Citarum}
+\author{Muatasem Hadi\\\small Master's student in Industrial Engineering, Telkom University, Bandung, Indonesia}
+\date{\small Working paper, December 2026. Not peer reviewed.}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+A shared plant at Cisirung, south of Bandung, treats wastewater from more than twenty factories, mostly textile, and discharges into the Citarum. In 2016 it received more water than it was designed for, and in 2014 its outflow was measured at about 1,440~mg/L of chemical oxygen demand (COD), more than twelve times today's strictest legal limit. This paper asks how a yearly budget should be split between repairing the plant, enlarging it, adding storage and improving dyeing schedules, so that the river receives the least COD when its flow is low. River flow for 2002--2012 is rebuilt from rainfall and one year of gauge data. Plans are chosen on 2002--2007 and scored on 2008--2012. Repair comes first at every budget up to Rp~25 billion a year. Schedules enter only when repair is nearly complete; alone they cut the added COD by 10\%. Storage matters last. The ranking of schedules rests on how much water they save: they need about 21\% to match repair, while published cases report 18--30\% and my own simplified dyehouse gives about 6\%. Costs, the plant's present state and factory behaviour are largely assumed. The results show what to measure first, not what to build.
+\end{abstract}
+
+\section{Introduction}
+Dyeing uses much water and leaves it coloured, warm and rich in organic matter. Small factories often cannot afford a treatment plant each, so they share one. The shared plant can then fail them all. At Cisirung the design average is 175~L/s, yet 24 factories sent about 207~L/s in 2016 \cite{adiana}\textsuperscript{\dag}, and a library record of a study at Bandung Institute of Technology puts the part actually treated at about 69~L/s \cite{itb}\textsuperscript{\dag}.
+
+An industrial engineer sees several ways out. The plant can be repaired or enlarged. Storage can hold water until the plant has room or the river has more flow. The factories can also change the order in which they dye: fewer cleanings between colours mean less water. Each option has its own literature. I ask how one budget should be divided among them.
+
+\paragraph{Related work.} Sources marked \dag{} were read only as an abstract, a library record or a search extract. Ordering dye lots by colour cut fresh water by 18--21\% in one factory \cite{zhou}\textsuperscript{\dag} and by 20--30\%, with about 20\% less wastewater, in another \cite{jiang}\textsuperscript{\dag}. Pollution enters such models as a cost of each cleaning, without a treatment plant or a river \cite{zhang}. Discharges of several factories have been coordinated with the capacity of one plant by auctions \cite{murillo}\textsuperscript{\dag} and by constraint solving with retention tanks \cite{bofill}; in the second, capacity and production are fixed. Matching discharge to river flow goes back at least to the 1980s \cite{herbay,rossman}\textsuperscript{\dag}, and one scheme schedules polluters on the river as jobs on a machine \cite{mohan}\textsuperscript{\dag}. Two-stage stochastic programs allocate waste loads under uncertain flow \cite{meng}\textsuperscript{\dag}. Capacity has been planned for growing industrial parks \cite{savun}\textsuperscript{\dag}. The nearest work plans investment, discharge and production together for a coal-chemical park \cite{dai}\textsuperscript{\dag}; its abstract mentions no schedules, storage or uncertain river flow. I found no model that combines all of these for a textile cluster. That describes my search and does not prove that none exists.
+
+\paragraph{Scope.} Factories are not the main source of organic pollution in the whole upper Citarum. One estimate for July 2018 gives households 83.5\% of the load of biochemical oxygen demand and industry 6.6\% \cite{djuwita}. This paper is therefore about what one plant adds to the river next to it, not about cleaning the Citarum.
+
+\section{Data}
+\paragraph{The plant.} Six daily samples of the outflow, published in 2014, average 1,443~mg/L of COD (range 1,216--1,667), and suspended solids hardly changed between inflow and outflow (988 and 971~mg/L) \cite{ayu}. A regulation of 2025 sets 115~mg/L of COD for a textile factory that treats more than 1,000~m\textsuperscript{3} a day \cite{permen}. A shared plant gets a flow-weighted mix of its members' limits, so I use 115 as the strict end. According to press reports, the operator said in January 2024 that the plant had handled about 4,000~m\textsuperscript{3} a day for years and planned 8,000 in 2024 and 15,000 in 2025 \cite{press}\textsuperscript{\dag}. Whether this was achieved is unknown.
+
+\paragraph{The river.} A yearbook of 2007 gives daily flow at Nanjung, downstream of the plant \cite{yearbook}. All its monthly means were recomputed from the daily values and agree. The gauge at Dayeuhkolot, beside the plant, was rejected: its record implies 5,633~mm of runoff from about 2,335~mm of rain. Published means for Majalaya were rejected too, because they exceed the flow measured further downstream. Longer series come from the rainfall-runoff model GR4J \cite{perrin} with evaporation from temperature \cite{oudin} and daily weather from NASA POWER \cite{power}, fitted on 2007 alone (both papers are cited for their equations and were not reread). The fit has a Kling-Gupta efficiency of 0.65 for flow and 0.86 for its logarithm; with two-month blocks held out these are 0.51 and 0.80. Mean flow is 68.4~m\textsuperscript{3}/s against 73.2 measured in 1993--2002 \cite{climate}, and the flow exceeded on 95\% of days is 5.55 against a published 6.31 (search extract). The model is good for seasons and low flow, poor for single floods, and too low in July and October. Each month is therefore scaled to its measured 1993--2002 mean, and results without this correction are reported as well. Flow at the plant is taken as 62\% of that at Nanjung, the ratio of catchment areas.
+
+\paragraph{Why the season matters.} If all the inflow of 2016 left at the quality of 2014, it would add a median of 34~mg/L of COD to the river in August and September and about 5 in March and April (Figure~\ref{fig:river}b). The limit for class~II water is 25~mg/L \cite{pp}\textsuperscript{\dag}. At the legal limit of 2025 the plant would add at most about 10. These are calculations. They ignore COD already in the river and its decay.
+
+\begin{figure}[t]\centering\includegraphics[width=.95\linewidth]{river.png}
+\caption{(a) River flow at Nanjung in 2007, measured and rebuilt from rainfall. (b) COD that the plant would add to the river if it released all the inflow of 2016, at the quality measured in 2014 and at the legal limit. Lines are medians by month and bands the middle 80\% of days, 2002--2012.}\label{fig:river}\end{figure}
+
+\section{Model}
+\paragraph{Decisions.} A plan $(R,E,S,n)$ holds repaired capacity $R$ and new capacity $E$ (m\textsuperscript{3}/day), extra storage $S$ (m\textsuperscript{3}) and the number $n\le24$ of factories in a scheduling programme. With yearly unit costs $c$ (capital at 8\% over 15 years plus running cost), $c_RR+c_EE+c_SS+c_nn\le B$. Repair can restore the plant to its design flow of 15,120~m\textsuperscript{3}/day; new capacity can raise it to 30,240, the 350~L/s of a published redesign \cite{adiana}\textsuperscript{\dag}.
+
+\paragraph{Schedules.} A factory in the programme sends $\sigma$ less water. Half of that cut also removes COD, so the rest arrives more concentrated: at participation $p=n/24$ the strength is $C=C_0(1-\tfrac12\sigma p)/(1-\sigma p)$. It can also spread 20\% of its flow evenly over the week. Because stronger water loads the biology more, usable capacity is $K=(K_0+R+E)(C_0/C)^{1/2}$, halfway between a plant limited by flow and one limited by load.
+
+\paragraph{Operation.} Time runs in six-hour steps. With inflow $a_t$, storage $V=V_0+S$ and $m_t=0$ while the plant is down,
+\begin{equation}
+x_t=\min(m_tK/4,\;b_{t-1}+a_t),\qquad o_t=\max(0,\;b_{t-1}+a_t-x_t-V),\qquad b_t=b_{t-1}+a_t-x_t-o_t .
+\end{equation}
+The operator treats all it can, stores the rest and spills when storage is full. Treated water $x_t$ leaves at 115~mg/L and spilled water $o_t$ at 80\% of $C$, which reproduces the outflow of 2014. If $Q_t$ is the river volume in the step, the objective is the mean added COD,
+\begin{equation}
+\min\;\frac1T\sum_t\frac{115\,x_t+0.8\,C\,o_t}{Q_t+x_t+o_t},
+\end{equation}
+which weighs a kilogram more when the river is low. Weekly demand and plant stoppages are random.
+
+\begin{table}[t]\centering\small
+\caption{Main inputs. The last column is the range used in the wide test.}\label{tab:par}
+\begin{tabular}{>{\raggedright}p{5.7cm}>{\raggedright}p{2.7cm}>{\raggedright}p{3.9cm}>{\raggedright\arraybackslash}p{2.6cm}}\toprule
+Input & Value & Source & Range\\\midrule
+Inflow (m\textsuperscript{3}/day) & 17,851 & \cite{itb,adiana} & 10,000--20,000\\
+Capacity working today (m\textsuperscript{3}/day) & 4,000 & operator, press \cite{press} & 0--15,000\\
+Untreated strength (mg/L) & 1,800 & assumed, fits \cite{ayu} & 1,443--2,405\\
+New capacity (million Rp per m\textsuperscript{3}/day) & 12.5 & one vendor, 2018 \cite{vendor} & 10--15\\
+Repair, relative to new & 40\% & assumed & 15--100\%\\
+Running cost (Rp/m\textsuperscript{3}) & 5,500 & one vendor, 2018 \cite{vendor} & 5,000--6,000\\
+Storage (million Rp/m\textsuperscript{3}) & 1.5 & assumed & 0.7--3\\
+Programme (million Rp per factory, year) & 250 & assumed & 100--600\\
+Water cut in the programme $\sigma$ & 15\% & assumed, see text & 3--25\%\\
+Days with the plant down & 3\% & assumed & 0--10\%\\
+Existing basin (m\textsuperscript{3}), usable share & 15,000, 70\% & press \cite{press}; share assumed & 20--100\%\\
+\bottomrule\end{tabular}\end{table}
+
+\paragraph{Solution and scoring.} For each budget a grid of plans is run through the simulator on river flow of 2002--2007 and five random futures, and the best is kept. It is then scored on 2008--2012 with 20 other futures. A linear program with full knowledge of river and inflow gives a bound: at four budgets its added COD is 4--8\% below the simulator's, so the simple operating rule loses little.
+
+\paragraph{Water saved in a dyehouse.} A small separate model orders 60 generated batches on four machines. Changing to a darker colour needs one cleaning fill and to a lighter one three, at an assumed 8~L per kilogram, against 119~L of wastewater per kilogram of fabric in a survey of Bangladeshi factories \cite{uddin}. Simulated annealing lowers the water without adding lateness.
+
+\section{Results}
+\paragraph{Main result.} Without spending, the plant adds 11.4~mg/L on average, and on 50 days a year it adds more than 25 (Table~\ref{tab:res}, Figure~\ref{fig:plans}a). Up to Rp~25 billion a year the best plan puts everything into repair. At 20 billion, added COD falls by 48\%; the same money in new capacity alone leaves 7.3~mg/L, and an equal split over the four options 8.0. From 30 billion factories join the programme, and at 35 all of them do. At 40 billion a little new capacity is added and the harm is 85\% lower.
+
+\begin{table}[h]\centering\small
+\caption{Best plan by yearly budget, scored on 2008--2012. Intervals cover random inflow and stoppages only.}\label{tab:res}
+\setlength{\tabcolsep}{5pt}\begin{tabular}{rrrrrcrr}\toprule
+Budget & Repair & New & Storage & Fac- & Added COD & July--Oct. & Days a year\\[-1pt]
+(bn Rp) & (m\textsuperscript{3}/day) & (m\textsuperscript{3}/day) & (m\textsuperscript{3}) & tories & (mg/L, 95\%) & (mg/L) & above 25\\\midrule
+0 & 0 & 0 & 0 & 0 & 11.4 (10.8--12.1) & 21.8 & 50\\
+10 & 3,859 & 0 & 0 & 0 & 8.7 (8.0--9.3) & 16.6 & 35\\
+20 & 7,717 & 0 & 0 & 0 & 6.0 (5.3--6.6) & 11.3 & 16\\
+30 & 10,997 & 0 & 0 & 6 & 3.3 (2.7--3.9) & 6.3 & 4\\
+40 & 11,120 & 1,494 & 0 & 24 & 1.7 (1.3--1.9) & 3.1 & 1\\
+60 & 11,120 & 4,894 & 40,000 & 24 & 1.1 (1.0--1.2) & 2.0 & 0.3\\
+\bottomrule\end{tabular}\end{table}
+
+\paragraph{Why schedules wait.} With all factories in the programme and nothing else, added COD falls by only 10\%. The plant still cannot treat most of the water. The value of the programme grows with the capacity that already works (Figure~\ref{fig:plans}b): per rupiah it passes new capacity at about 5,500~m\textsuperscript{3}/day and comes level with repair near the end of the repair range.
+
+\paragraph{How much must schedules save?} With 4,000~m\textsuperscript{3}/day working, the programme must cut wastewater by 21\% to match repair and by 16\% to match new capacity. With 12,000 working, 17\% and 13\% are enough. If a programme costs Rp~100 million per factory instead of 250, the first pair becomes 9\% and 7\%. The published cases lie near the upper values. My dyehouse saves 6\% when due dates leave about three days of slack, and less than 1\% with half a day. It counts only cleaning water, so it may be too low; the published figures are for fresh water in two factories and may not carry over. At 6\% the programme is in no best plan at 20 or 40 billion.
+
+\paragraph{Storage and river timing.} Extra storage enters the best plan only from 50 billion. A basin cannot help a plant that receives more than it can treat every day. Waiting for a better river day adds little as well: even with perfect foresight, letting factories shift flow freely within the week lowers added COD by 0--7\%.
+
+\begin{figure}[t]\centering\includegraphics[width=.95\linewidth]{plans.png}
+\caption{(a) Added COD by budget for four strategies; the band covers 95\% of the random futures. (b) Gain per rupiah of each option alone, by the capacity that already works. In the grey area nothing is left to repair.}\label{fig:plans}\end{figure}
+
+\paragraph{Wide test.} I drew 300 sets of 18 inputs from wide ranges (examples in Table~\ref{tab:par}) and solved four budgets for each. Repair is in 93\% of the best plans at 10 and 20 billion and in 82\% at 40. The programme is in 36\% at 10 billion, 50\% at 20 and 81\% at 40, so it is the least settled part. A simple rule (repair, then schedules, then new capacity) gives up 0--2 percentage points of the cut in the median draw, 8--10 at the worst tenth and up to 29 in the worst draw. To save time this test chose plans on 2005--2007 and one random future.
+
+\paragraph{When the order changes.} The place of repair ahead of new capacity follows from its assumed cost. If repair costs as much as new capacity, new capacity and the programme take over at 20 billion. If the plant already treats 15,000~m\textsuperscript{3} a day, almost no repair is left; the best plan at 20 billion is then the programme for all factories with some new capacity and storage. Without the monthly correction of river flow, the levels rise (16.0~mg/L without spending) and the plans at 20 and 40 billion stay the same.
+
+\section{Discussion}
+A plant that receives more than it can treat every day has a capacity problem, and neither timing nor storage solves it. Schedules help in proportion to how well the plant works, because each cubic metre they save then makes room for one that would have been spilled. This suggests an order for study rather than a purchase list: find out what the plant treats today, get a real quote for repair, and measure water per kilogram in one dyehouse before and after resequencing.
+
+\paragraph{Limitations.}
+(i) The plant's present state is the main unknown, and the quality data are from 2014 or before. (ii) Repair, storage and programme costs are assumed; building and running costs come from one vendor newsletter of 2018, without inflation. (iii) All factories are identical, since their flows were not available. (iv) The cut in water and the share of COD that goes with it are assumed, and money that factories save on water and dye is not counted. (v) Flow near the plant is rebuilt from rainfall and scaled by area. (vi) Only COD is modelled; colour, salt, metals and toxicity are not. (vii) The closest study \cite{dai} was read only as an abstract, so the claim of novelty is limited. (viii) Running a plant below what the law requires is not an option that this paper supports; plans with spills only describe what a budget can reach.
+
+\section{Conclusion}
+Under these inputs a limited budget helps the river most when it first makes the existing plant work. Dyeing schedules become worth paying for once most of the water can be treated, and only if they truly save about a fifth of it, or cost much less than assumed. The next step is measurement at the plant and in one dyehouse.
+
+\paragraph{Code and data.} \url{https://github.com/Muat01/textile-river-planner}. Tests compare the main numbers above with the saved results. The dyehouse orders and factory flows are generated, not real.
+
+\begin{thebibliography}{99}\small
+\bibitem{adiana} R. Adiana, R. Hidayat, I. A. Yusuf, Misbahudin, A. Taufiq. Upaya optimasi kinerja melalui basic design revitalisasi pada instalasi pengolahan air limbah (IPAL) Cisirung, Bandung Selatan. Ministry of Public Works and Housing, 2018. \href{https://jurnalsda.pusair-pu.go.id/index.php/JSDA/article/view/313/371}{jurnalsda.pusair-pu.go.id}
+\bibitem{itb} Institut Teknologi Bandung, digital library, record 31580 (study of the Cisirung plant). \href{https://digilib.itb.ac.id/gdl/view/31580/}{digilib.itb.ac.id}
+\bibitem{zhou} L. Zhou, K. Xu, X. Cheng, Y. Xu, Q. Jia. Study on optimizing production scheduling for water-saving in textile dyeing industry. \emph{Journal of Cleaner Production} 141, 721--727, 2017. \href{https://doi.org/10.1016/j.jclepro.2016.09.047}{doi:10.1016/j.jclepro.2016.09.047}
+\bibitem{jiang} W. Jiang, Z. Yuan, J. Bi, L. Sun. Conserving water by optimizing production schedules in the dyeing industry. \emph{Journal of Cleaner Production} 18, 1696--1702, 2010. \href{https://doi.org/10.1016/j.jclepro.2010.07.004}{doi:10.1016/j.jclepro.2010.07.004}
+\bibitem{zhang} R. Zhang. Sustainable scheduling of cloth production processes by multi-objective genetic algorithm with tabu-enhanced local search. \emph{Sustainability} 9(10), 1754, 2017. \href{https://doi.org/10.3390/su9101754}{doi:10.3390/su9101754}
+\bibitem{murillo} J. Murillo, D. Busquets, J. Dalmau, B. L\'opez, V. Mu\~noz, I. Rodr\'iguez-Roda. Improving urban wastewater management through an auction-based management of discharges. \emph{Environmental Modelling \& Software} 26(6), 689--696, 2011. \href{https://doi.org/10.1016/j.envsoft.2011.01.005}{doi:10.1016/j.envsoft.2011.01.005}
+\bibitem{bofill} M. Bofill, V. Mu\~noz, J. Murillo. Solving the wastewater treatment plant problem with SMT. Preprint, 2016. \href{https://arxiv.org/abs/1609.05367}{arXiv:1609.05367}
+\bibitem{herbay} J.-P. Herbay, Y. Smeers, D. Tyteca. Water quality management with time varying river flow and discharger control. \emph{Water Resources Research} 19(6), 1481--1487, 1983. \href{https://doi.org/10.1029/WR019i006p01481}{doi:10.1029/WR019i006p01481}
+\bibitem{rossman} L. A. Rossman. Risk equivalent seasonal waste load allocation. \emph{Water Resources Research} 25(10), 2083--2090, 1989. \href{https://doi.org/10.1029/WR025i010p02083}{doi:10.1029/WR025i010p02083}
+\bibitem{mohan} S. Mohan, K. Pavan Kumar. Waste load allocation using machine scheduling: model formulation. \emph{Environmental Processes} 3(1), 125--137, 2016. \href{https://doi.org/10.1007/s40710-016-0121-y}{doi:10.1007/s40710-016-0121-y}
+\bibitem{meng} C. Meng, X. Wang, Y. Li. An optimization model for waste load allocation under water carrying capacity improvement management, a case study of the Yitong River, Northeast China. \emph{Water} 9(8), 573, 2017. \href{https://doi.org/10.3390/w9080573}{doi:10.3390/w9080573}
+\bibitem{savun} B. Savun-Hekimo\u{g}lu et al. Optimization of wastewater treatment systems for growing industrial parks. \emph{Science of the Total Environment} 905, 167223, 2023. \href{https://doi.org/10.1016/j.scitotenv.2023.167223}{doi:10.1016/j.scitotenv.2023.167223}
+\bibitem{dai} J. Dai, Z. Li. An equilibrium approach towards sustainable operation of a modern coal chemical industrial park. \emph{Omega} 120, 102914, 2023. \href{https://doi.org/10.1016/j.omega.2023.102914}{doi:10.1016/j.omega.2023.102914}
+\bibitem{djuwita} M. R. Djuwita, D. M. Hartono, S. S. Mursidik, T. E. B. Soesilo. Pollution load allocation on water pollution control in the Citarum River. \emph{Journal of Engineering and Technological Sciences} 53(1), 210112, 2021. \href{https://doi.org/10.5614/j.eng.technol.sci.2021.53.1.12}{doi:10.5614/j.eng.technol.sci.2021.53.1.12}
+\bibitem{ayu} A. T. Ayu, D. Roosmini. Uji toksisitas akut pada IPAL terpadu kawasan industri tekstil terhadap \emph{Daphnia magna} di Dayeuhkolot. \emph{Jurnal Teknik Lingkungan} 20(2), 109--119, 2014. \href{https://envengjournal.com/index.php/jtl/article/view/110}{envengjournal.com}
+\bibitem{permen} Ministry of Environment, Indonesia. Regulation (Permen LH) 12 of 2025 on wastewater standards for the textile industry, Annex I. \href{https://wasdal.jakarta.go.id/asset/files/portal//Permen\%20LH\%20No\%2012\%20Tahun\%202025\%20tentang\%20Baku\%20Mutu\%20Air\%20Limbah\%20bagi\%20Usaha\%20dan\%20atau\%20Kegiatan\%20Tekstil.pdf}{wasdal.jakarta.go.id}
+\bibitem{press} Sinar Surya News, 2 January 2024, report on the dredging of the plant's equalisation basin. \href{https://sinarsuryanews.com/pt-mitra-citarum-air-biru-mcab-lakukan-revitalisasi-bak-ekualisasi-james-gunawan-wakil-dirut-pt-mcab-berkomitmen-jaga-lingkungan-serta-mendukung-program-citarum-harum/}{sinarsuryanews.com}
+\bibitem{yearbook} Balai Hidrologi, Research Centre for Water Resources, Indonesia. Daily river discharge of the Citarum, 2007. Copy at \href{https://luk.staff.ugm.ac.id/stat/data/DebitSungaiCitarum2007.pdf}{luk.staff.ugm.ac.id}
+\bibitem{perrin} C. Perrin, C. Michel, V. Andr\'eassian. Improvement of a parsimonious model for streamflow simulation. \emph{Journal of Hydrology} 279, 275--289, 2003. \href{https://doi.org/10.1016/S0022-1694(03)00225-7}{doi:10.1016/S0022-1694(03)00225-7}
+\bibitem{oudin} L. Oudin et al. Which potential evapotranspiration input for a lumped rainfall--runoff model? \emph{Journal of Hydrology} 303, 290--306, 2005. \href{https://doi.org/10.1016/j.jhydrol.2004.08.026}{doi:10.1016/j.jhydrol.2004.08.026}
+\bibitem{power} NASA Langley Research Center. POWER project, daily data. \href{https://power.larc.nasa.gov/}{power.larc.nasa.gov}
+\bibitem{climate} \emph{Forum Geografi}, article 2357, Table 1: monthly discharge of the Citarum, 1993--2002. \href{https://journals.ums.ac.id/fg/article/download/2357/1621}{journals.ums.ac.id}
+\bibitem{pp} Government of Indonesia. Regulation (PP) 22 of 2021, Annex VI, river water classes; read in a secondary source.
+\bibitem{vendor} PT Tirtakreasi Amrita. Newsletter 30/VII/2018, costs of textile wastewater treatment. \href{https://www.amritaenviro.com/file/download/4667441newsletter\%2030.vii.2018.pdf}{amritaenviro.com}
+\bibitem{uddin} M. A. Uddin et al. Water and chemical consumption in the textile processing industry of Bangladesh. \emph{PLOS Sustainability and Transformation} 2(7), e0000072, 2023. \href{https://doi.org/10.1371/journal.pstr.0000072}{doi:10.1371/journal.pstr.0000072}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,25 @@
+item,value,unit,status,source
+inflow_total_2016,206.61,L/s,published,"Adiana et al. 2018, search extract only; 24 factories"
+design_average_flow,175,L/s,published,"Adiana et al. 2018, search extract only"
+design_maximum_flow,200,L/s,press,Sinar Surya News
+treated_in_practice,60-80,L/s,published,"ITB thesis chapter, search extract only"
+treated_in_practice_daily,6000,m3/day,published,"ITB library record 31580, abstract"
+operator_throughput_before_2024,4000,m3/day,press,"operator statement, Sinar Surya News, 2 Jan 2024"
+operator_target_2024,8000,m3/day,press,"operator statement, Sinar Surya News, 2 Jan 2024"
+operator_target_2025,15000,m3/day,press,"operator plan, not confirmed as reached"
+planned_revitalised_capacity,350,L/s,published,"Adiana et al. 2018, abstract"
+equalisation_basin,15000,m3,press,operator statement; reported in one place as volume and in another as area
+factories_connected_2024,20-21,count,press,"RRI and Republikan, early 2024"
+effluent_COD_mean_six_days,1442.9,mg/L,published,"Ayu & Roosmini 2014, Table 3; range 1216-1667"
+effluent_TSS_mean,970.9,mg/L,published,Ayu & Roosmini 2014; influent mean 988.36
+limit_COD_over_1000_m3_day,115,mg/L,regulation,"Permen LH 12/2025, Annex I, standalone plants"
+limit_BOD_over_1000_m3_day,35,mg/L,regulation,"Permen LH 12/2025, Annex I, standalone plants"
+river_COD_class_2_3_4,25/40/80,mg/L,regulation,"PP 22/2021 Annex VI, from a secondary page"
+operating_cost,5000-6000,Rp/m3,vendor,"PT Tirtakreasi Amrita newsletter, July 2018; textile effluent"
+investment_cost,10-15 million,Rp per m3/day,vendor,"PT Tirtakreasi Amrita newsletter, July 2018"
+water_use_dyehouse_mean,136,L/kg,published,"survey of 18 factories in Bangladesh, PLOS Sustain Transform 2023"
+wastewater_mean,119,L/kg,published,same survey; SD 73.0
+area_ratio_plant_to_nanjung,0.618,-,assumed,1035/1675 km2; flow taken as proportional to area
+factory_flow_split,,,missing,needs Adiana 2018 full text or a site visit
+hourly_inflow_profile,,,missing,needs plant records
+dyeing_orders,,,missing,to be generated and labelled as assumed
